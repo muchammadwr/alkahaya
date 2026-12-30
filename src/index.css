@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --color-canvas: #f5f4f0;
+  --color-surface: #eceae4;
+  --color-surface-alt: #e3e0d8;
+  --color-ink: #161618;
+  --color-muted: #69686d;
+  --color-hairline: rgba(22, 22, 24, 0.13);
+  --color-hairline-strong: rgba(22, 22, 24, 0.28);
+  --color-accent: #9c8c74;
+}
+
+[data-theme="dark"] {
+  --color-canvas: #0f0f11;
+  --color-surface: #18181b;
+  --color-surface-alt: #212126;
+  --color-ink: #f4f3ef;
+  --color-muted: #98979d;
+  --color-hairline: rgba(244, 243, 239, 0.13);
+  --color-hairline-strong: rgba(244, 243, 239, 0.28);
+  --color-accent: #b8a78c;
+}
+
+@theme inline {
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-surface-alt: var(--color-surface-alt);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-hairline: var(--color-hairline);
+  --color-hairline-strong: var(--color-hairline-strong);
+  --color-accent: var(--color-accent);
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    transition: background-color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Subtle luxury editorial grain for architectural panels */
+.editorial-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay {
+  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
